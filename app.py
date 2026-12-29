@@ -23,75 +23,71 @@ st.set_page_config(page_title="Zyra AI Assistant", page_icon="✨", layout="wide
 st.markdown(
     """
     <style>
-      /* Main application */
-      .stApp {
-          background-color: #070B18;
-          color: #F8FAFC;
-      }
+      /* Page and top bar */
+      .stApp { background: #070B18; color: #F8FAFC; }
+      [data-testid="stHeader"] { background: #070B18; }
+      [data-testid="stHeader"] * { color: #F8FAFC !important; }
 
-      /* Sidebar readability */
-      [data-testid="stSidebar"] {
-          background-color: #0D1428;
-      }
-
-      [data-testid="stSidebar"] h1,
+      /* Sidebar */
+      [data-testid="stSidebar"] { background: #0D1428; }
       [data-testid="stSidebar"] h2,
       [data-testid="stSidebar"] h3,
       [data-testid="stSidebar"] p,
       [data-testid="stSidebar"] label,
-      [data-testid="stSidebar"] span,
-      [data-testid="stSidebar"] .stMarkdown {
-          color: #F1F5F9 !important;
-      }
+      [data-testid="stSidebar"] svg { color: #F8FAFC !important; }
+      [data-testid="stSidebar"] [data-testid="stRadio"] p { opacity: 1 !important; }
 
-      /* Chat history */
-      [data-testid="stSidebar"] [role="radiogroup"] label {
-          color: #F8FAFC !important;
-      }
-
-      /* Chat messages */
-      .stChatMessage {
-          background-color: #111827;
-          color: #F8FAFC !important;
-          border: 1px solid #334155;
-          border-radius: 12px;
-      }
-
-      .stChatMessage p,
-      .stChatMessage li,
-      .stChatMessage [data-testid="stMarkdownContainer"] {
-          color: #F8FAFC !important;
-      }
-
-      /* Message input */
-      [data-testid="stChatInput"] textarea {
-          color: #111827 !important;
-          background-color: #FFFFFF !important;
-          caret-color: #111827 !important;
-          -webkit-text-fill-color: #111827 !important;
-      }
-
-      [data-testid="stChatInput"] textarea::placeholder {
-          color: #64748B !important;
-          -webkit-text-fill-color: #64748B !important;
-      }
-
-      /* Custom instructions text area */
-      [data-testid="stSidebar"] textarea {
-          color: #111827 !important;
-          background-color: #FFFFFF !important;
-          caret-color: #111827 !important;
-          -webkit-text-fill-color: #111827 !important;
-      }
-
-      /* Buttons */
+      /* New chat and Reset buttons */
       .stButton > button {
-          border-radius: 9px;
+        background: #5B3AB8 !important;
+        border: 1px solid #A477FF !important;
+        border-radius: 9px;
       }
+      .stButton > button p { color: #FFFFFF !important; }
+
+      /* Custom instructions box */
+      [data-testid="stSidebar"] [data-baseweb="textarea"],
+      [data-testid="stSidebar"] textarea {
+        background: #111B32 !important;
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        caret-color: #FFFFFF;
+      }
+
+      /* Title, caption and chat messages */
+      .stApp h1, [data-testid="stCaptionContainer"] p { color: #F8FAFC !important; }
+      .stChatMessage { background: #17223B !important; border: 1px solid #293653; border-radius: 12px; }
+      .stChatMessage:has([data-testid="stChatMessageAvatarUser"]) {
+        background: #392665 !important;
+        border-color: #A477FF;
+      }
+      [data-testid="stChatMessageContent"] :is(p, li, h1, h2, h3, h4, strong, em, td, th) { color: #FFFFFF !important; }
+      [data-testid="stChatMessageContent"] pre,
+      [data-testid="stChatMessageContent"] code { background: #080D1C !important; color: #D9C8FF !important; }
+      [data-testid="stChatMessageContent"] pre code span { color: #D9C8FF !important; }
+
+      /* Bottom area and message box */
+      [data-testid="stBottom"],
+      [data-testid="stBottom"] > div,
+      [data-testid="stBottomBlockContainer"] { background: #070B18 !important; }
+      [data-testid="stChatInput"] div { background: #111B32 !important; }
+      [data-testid="stChatInput"] > div { border: 1px solid #7047EB !important; }
+      [data-testid="stChatInput"] textarea {
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        caret-color: #FFFFFF;
+      }
+      [data-testid="stChatInput"] textarea::placeholder {
+        color: #A5AEC3 !important;
+        -webkit-text-fill-color: #A5AEC3 !important;
+      }
+      [data-testid="stChatInputSubmitButton"] { background: #7047EB !important; }
+      [data-testid="stChatInputSubmitButton"] svg { color: #FFFFFF !important; }
     </style>
     """,
     unsafe_allow_html=True,
 )
+
 st.title("✨ Zyra AI Assistant")
 st.caption("Your friendly AI assistant, powered by Gemini.")
 
