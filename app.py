@@ -23,15 +23,75 @@ st.set_page_config(page_title="Zyra AI Assistant", page_icon="✨", layout="wide
 st.markdown(
     """
     <style>
-      .stApp { background: #070B18; color: #F8FAFC; }
-      [data-testid="stSidebar"] { background: #0D1428; }
-      .stChatMessage { border: 1px solid #293653; border-radius: 12px; }
-      .stButton > button { border-radius: 9px; }
+      /* Main application */
+      .stApp {
+          background-color: #070B18;
+          color: #F8FAFC;
+      }
+
+      /* Sidebar readability */
+      [data-testid="stSidebar"] {
+          background-color: #0D1428;
+      }
+
+      [data-testid="stSidebar"] h1,
+      [data-testid="stSidebar"] h2,
+      [data-testid="stSidebar"] h3,
+      [data-testid="stSidebar"] p,
+      [data-testid="stSidebar"] label,
+      [data-testid="stSidebar"] span,
+      [data-testid="stSidebar"] .stMarkdown {
+          color: #F1F5F9 !important;
+      }
+
+      /* Chat history */
+      [data-testid="stSidebar"] [role="radiogroup"] label {
+          color: #F8FAFC !important;
+      }
+
+      /* Chat messages */
+      .stChatMessage {
+          background-color: #111827;
+          color: #F8FAFC !important;
+          border: 1px solid #334155;
+          border-radius: 12px;
+      }
+
+      .stChatMessage p,
+      .stChatMessage li,
+      .stChatMessage [data-testid="stMarkdownContainer"] {
+          color: #F8FAFC !important;
+      }
+
+      /* Message input */
+      [data-testid="stChatInput"] textarea {
+          color: #111827 !important;
+          background-color: #FFFFFF !important;
+          caret-color: #111827 !important;
+          -webkit-text-fill-color: #111827 !important;
+      }
+
+      [data-testid="stChatInput"] textarea::placeholder {
+          color: #64748B !important;
+          -webkit-text-fill-color: #64748B !important;
+      }
+
+      /* Custom instructions text area */
+      [data-testid="stSidebar"] textarea {
+          color: #111827 !important;
+          background-color: #FFFFFF !important;
+          caret-color: #111827 !important;
+          -webkit-text-fill-color: #111827 !important;
+      }
+
+      /* Buttons */
+      .stButton > button {
+          border-radius: 9px;
+      }
     </style>
     """,
     unsafe_allow_html=True,
 )
-
 st.title("✨ Zyra AI Assistant")
 st.caption("Your friendly AI assistant, powered by Gemini.")
 
