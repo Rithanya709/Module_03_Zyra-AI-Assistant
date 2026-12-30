@@ -35,3 +35,6 @@ Module_03_Zyra-AI-Assistant/
 ## Deployment
 
 The application is deployed using Streamlit Community Cloud and connects to the Gemini API using a securely configured API key.
+
+**My live website link** : https://module03zyra-ai-assistant-dlhn7yatcjteypcqrcsjw8.streamlit.app 
+
